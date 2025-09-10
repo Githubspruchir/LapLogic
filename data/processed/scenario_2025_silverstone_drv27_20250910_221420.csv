@@ -1,0 +1,4 @@
+DriverNumber,GridPosition,TargetPosition,Achievable,Score,LapStart,LapEnd,Compound
+27,19,3,NO,0.033,1,43,Inter
+27,19,3,NO,0.033,44,51,Medium
+27,19,3,NO,0.033,46,52,Hard
