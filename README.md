@@ -32,21 +32,16 @@ A machine learning system that predicts Formula 1 race outcomes and tyre degrada
 ## 📊 Results
 
 ### Holdout Evaluation
-
-Accuracy: 91%
-
-Macro F1: 0.91
+- Accuracy: 91%
+- Macro F1: 0.91
 
 ### Cross-Validation (GroupKFold by Season & Event)
+- Accuracy: 81.4% ± 2.0%
+- Macro F1: 0.813 ± 0.021
 
-Accuracy: 81.4% ± 2.0%
-
-Macro F1: 0.813 ± 0.021
+---
 
 ## 🔮 Future Work
-
-Add lap time regression models
-
-Expand dataset with older seasons
-
-Deploy via API for real-time race strategy
+- Add lap time regression models
+- Expand dataset with older seasons
+- Deploy via API for real-time race strategy
