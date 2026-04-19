@@ -1,4 +1,5 @@
 # src/config.py
+from __future__ import annotations
 import os
 from pathlib import Path
 
@@ -22,21 +23,33 @@ RAW_DIR = DATA_DIR / "raw"
 PROC_DIR = DATA_DIR / "processed"
 MODELS_DIR = ROOT / "models"
 
-# Track metadata CSV (used for degradation & pit loss lookups)
-# You can override via env var TRACK_INFO_CSV if needed.
-# Example (Windows): set TRACK_INFO_CSV=C:\path\to\Track-...-Degradation.csv
+# Track metadata CSVs (env override supported)
 TRACK_INFO_CSV = (
     Path(os.getenv("TRACK_INFO_CSV"))
     if os.getenv("TRACK_INFO_CSV")
     else DATA_DIR / "Track-Difficulty-PitStopLossseconds-Degradation.csv"
 )
 
-# ---------- Ensure directories exist (safer for writers like predict.py) ----------
+# Overtake difficulty + DRS zones CSV (env override supported)
+OVERTAKE_DRS_CSV = (
+    Path(os.getenv("OVERTAKE_DRS_CSV"))
+    if os.getenv("OVERTAKE_DRS_CSV")
+    else DATA_DIR / "TrackGrandPrix-DifficultyofOvertakingRankEasytoHard-NumberofDRSZones.csv"
+)
+
+# Optional driver ratings CSV (not strictly required)
+DRIVER_RATINGS_CSV = (
+    Path(os.getenv("DRIVER_RATINGS_CSV"))
+    if os.getenv("DRIVER_RATINGS_CSV")
+    else DATA_DIR / "Driver-OverallRTG-EXP-RAC-AWA-PAC.csv"
+)
+
+# ---------- Ensure directories exist ----------
 for d in (DATA_DIR, RAW_DIR, PROC_DIR, MODELS_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
 __all__ = [
     "FASTF1_CACHE_DIR",
     "ROOT", "DATA_DIR", "RAW_DIR", "PROC_DIR", "MODELS_DIR",
-    "TRACK_INFO_CSV",
+    "TRACK_INFO_CSV", "OVERTAKE_DRS_CSV", "DRIVER_RATINGS_CSV",
 ]
